@@ -270,7 +270,7 @@ git commit -m "feat: add plugin and marketplace manifests
 
 Repo doubles as a single-plugin marketplace so users can install via:
   /plugin marketplace add harshpatel333/claude-codex-skills
-  /plugin install claude-codex-skills@claude-codex-skills"
+  /plugin install claude-codex-skills@harshpatel333"
 ```
 
 ---
@@ -412,7 +412,7 @@ In Claude Code, run:
 
 ```
 /plugin marketplace add harshpatel333/claude-codex-skills
-/plugin install claude-codex-skills@claude-codex-skills
+/plugin install claude-codex-skills@harshpatel333
 ```
 
 That's it. The two skills and their slash commands become available immediately. Future updates: `/plugin update claude-codex-skills`.
@@ -944,7 +944,7 @@ The plugin install must happen inside a Claude Code session, not from this imple
 > "To smoke-test the install, in a fresh Claude Code session run:
 > ```
 > /plugin marketplace add harshpatel333/claude-codex-skills
-> /plugin install claude-codex-skills@claude-codex-skills
+> /plugin install claude-codex-skills@harshpatel333
 > ```
 > Then ask Claude: 'what codex-related skills do you have?' — both should be listed. Reply 'installed' when done, or paste any error."
 

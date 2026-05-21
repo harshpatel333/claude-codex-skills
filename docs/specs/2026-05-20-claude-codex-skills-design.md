@@ -80,7 +80,7 @@ claude-codex-skills/
 
 ```
 /plugin marketplace add harshpatel333/claude-codex-skills
-/plugin install claude-codex-skills@claude-codex-skills
+/plugin install claude-codex-skills@harshpatel333
 ```
 
 Shape:
