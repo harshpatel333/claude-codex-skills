@@ -12,33 +12,45 @@ err() { echo "ERROR: $*" >&2; errors=$((errors+1)); }
 ok()  { echo "OK: $*"; }
 
 # 1. JSON manifests
+plugin_ok=true
+market_ok=true
 for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json; do
   if [ ! -f "$f" ]; then
-    err "missing $f"; continue
+    err "missing $f"
+    [ "$f" = ".claude-plugin/plugin.json" ] && plugin_ok=false
+    [ "$f" = ".claude-plugin/marketplace.json" ] && market_ok=false
+    continue
   fi
   if ! jq . "$f" >/dev/null 2>&1; then
-    err "$f is not valid JSON"; continue
+    err "$f is not valid JSON"
+    [ "$f" = ".claude-plugin/plugin.json" ] && plugin_ok=false
+    [ "$f" = ".claude-plugin/marketplace.json" ] && market_ok=false
+    continue
   fi
   ok "$f parses"
 done
 
 # 2. plugin.json required fields
-for key in name description version license; do
-  val=$(jq -r --arg k "$key" '.[$k] // empty' .claude-plugin/plugin.json)
-  if [ -z "$val" ]; then
-    err "plugin.json missing required field: $key"
-  else
-    ok "plugin.json.$key = $val"
-  fi
-done
+if $plugin_ok; then
+  for key in name description version license; do
+    val=$(jq -r --arg k "$key" '.[$k] // empty' .claude-plugin/plugin.json)
+    if [ -z "$val" ]; then
+      err "plugin.json missing required field: $key"
+    else
+      ok "plugin.json.$key = $val"
+    fi
+  done
+fi
 
 # 3. marketplace.json plugin name matches plugin.json
-pname=$(jq -r .name .claude-plugin/plugin.json)
-mname=$(jq -r '.plugins[0].name' .claude-plugin/marketplace.json)
-if [ "$pname" != "$mname" ]; then
-  err "plugin.json.name ($pname) != marketplace.json.plugins[0].name ($mname)"
-else
-  ok "plugin/marketplace names match: $pname"
+if $plugin_ok && $market_ok; then
+  pname=$(jq -r .name .claude-plugin/plugin.json)
+  mname=$(jq -r '.plugins[0].name' .claude-plugin/marketplace.json)
+  if [ "$pname" != "$mname" ]; then
+    err "plugin.json.name ($pname) != marketplace.json.plugins[0].name ($mname)"
+  else
+    ok "plugin/marketplace names match: $pname"
+  fi
 fi
 
 # 4. Skill frontmatter (name + description required)
@@ -51,12 +63,13 @@ for skill_md in skills/*/SKILL.md; do
   if [ -z "$fm" ]; then
     err "$skill_md has no frontmatter"; continue
   fi
+  missing=0
   for key in name description; do
     if ! printf '%s\n' "$fm" | grep -q "^${key}:"; then
-      err "$skill_md frontmatter missing: $key"
+      err "$skill_md frontmatter missing: $key"; missing=1
     fi
   done
-  ok "$skill_md frontmatter ok"
+  [ "$missing" -eq 0 ] && ok "$skill_md frontmatter ok"
 done
 
 # 5. Command shim frontmatter (description required)
@@ -68,10 +81,11 @@ for cmd_md in commands/*.md; do
   if [ -z "$fm" ]; then
     err "$cmd_md has no frontmatter"; continue
   fi
+  missing=0
   if ! printf '%s\n' "$fm" | grep -q "^description:"; then
-    err "$cmd_md frontmatter missing: description"
+    err "$cmd_md frontmatter missing: description"; missing=1
   fi
-  ok "$cmd_md frontmatter ok"
+  [ "$missing" -eq 0 ] && ok "$cmd_md frontmatter ok"
 done
 
 # 6. README mentions the install commands
