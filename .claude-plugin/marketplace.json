@@ -1,0 +1,18 @@
+{
+  "name": "claude-codex-skills",
+  "description": "Single-plugin marketplace exposing the claude-codex-skills plugin.",
+  "owner": {
+    "name": "Harsh Patel"
+  },
+  "plugins": [
+    {
+      "name": "claude-codex-skills",
+      "description": "Orchestrate the OpenAI codex CLI from Claude Code: race it on plans/debugging, or spar with it adversarially on your specs and code.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Harsh Patel"
+      }
+    }
+  ]
+}

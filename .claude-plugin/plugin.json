@@ -1,0 +1,20 @@
+{
+  "name": "claude-codex-skills",
+  "description": "Orchestrate the OpenAI codex CLI from Claude Code: race it on plans/debugging, or spar with it adversarially on your specs and code.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Harsh Patel"
+  },
+  "homepage": "https://github.com/harshpatel333/claude-codex-skills",
+  "repository": "https://github.com/harshpatel333/claude-codex-skills",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "skills",
+    "codex",
+    "openai",
+    "review",
+    "planning",
+    "debugging"
+  ]
+}
