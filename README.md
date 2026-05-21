@@ -43,7 +43,7 @@ In Claude Code, run:
 
 ```
 /plugin marketplace add harshpatel333/claude-codex-skills
-/plugin install claude-codex-skills@claude-codex-skills
+/plugin install claude-codex-skills@harshpatel333
 ```
 
 That's it. The two skills and their slash commands become available immediately. Future updates: `/plugin update claude-codex-skills`.
